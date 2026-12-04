@@ -1,0 +1,1782 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TVORI — Веб-сервис AI-сценариев для медиа · Витрина проекта</title>
+    <meta
+      name="description"
+      content="TVORI — веб-сервис готовых AI-сценариев для фото, видео и аудио прямо в браузере. Проморолики, интерактивные сравнения Было — Стало, скриншоты и архитектура."
+    />
+    <meta property="og:title" content="TVORI — Web-based AI Media Studio Showcase" />
+    <meta
+      property="og:description"
+      content="Animate portraits, restore vintage photos, upscale to 4K, and generate karaoke subtitles right in the browser."
+    />
+    <meta property="og:url" content="https://matvey77.github.io/TVORI/" />
+    <meta property="og:image" content="https://matvey77.github.io/TVORI/assets/video/tvori-promo-1920x1080-poster.jpg" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./assets/media/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --ground: #faf6f0;
+        --surface: rgba(255, 255, 255, 0.88);
+        --surface-strong: #ffffff;
+        --border: rgba(42, 23, 59, 0.11);
+        --border-warm: rgba(234, 88, 12, 0.28);
+        --ink: #2a173b;
+        --ink-body: #342942;
+        --ink-muted: #5a4e68;
+        --accent: #c2410c;
+        --accent-deep: #9a3412;
+        --accent-soft: #ffedd5;
+        --emerald: #065f46;
+        --emerald-bg: #dcfce7;
+        --sunset-btn: linear-gradient(135deg, #c2410c 0%, #be185d 52%, #6d28d9 100%);
+        --shadow-soft:
+          0 20px 50px -16px rgba(42, 23, 59, 0.14),
+          0 6px 20px -6px rgba(249, 115, 22, 0.10);
+        --shadow-elevated:
+          0 30px 72px -18px rgba(42, 23, 59, 0.22),
+          0 10px 28px -8px rgba(249, 115, 22, 0.14);
+        --radius-md: 18px;
+        --radius-lg: 28px;
+        --radius-pill: 9999px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scrollbar-color: rgba(154, 52, 18, 0.35) #faf6f0;
+      }
+
+      ::selection {
+        background: #fed7aa;
+        color: #2a173b;
+      }
+
+      :focus-visible {
+        outline: 2.5px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: var(--ink-body);
+        line-height: 1.6;
+        background:
+          radial-gradient(circle at 14% 8%, rgba(254, 215, 170, 0.68), transparent 44rem),
+          radial-gradient(circle at 86% 12%, rgba(253, 164, 175, 0.48), transparent 40rem),
+          radial-gradient(circle at 48% 42%, rgba(254, 243, 199, 0.52), transparent 46rem),
+          radial-gradient(circle at 88% 78%, rgba(221, 214, 254, 0.52), transparent 44rem),
+          radial-gradient(circle at 12% 90%, rgba(254, 205, 211, 0.44), transparent 40rem),
+          var(--ground);
+        background-attachment: fixed;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      a {
+        color: var(--accent-deep);
+        text-underline-offset: 3px;
+      }
+
+      .wrap {
+        width: min(calc(100% - 36px), 1200px);
+        margin: 0 auto;
+      }
+
+      /* Top navigation */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(250, 246, 240, 0.82);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(42, 23, 59, 0.08);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 70px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--ink);
+        flex-shrink: 0;
+      }
+
+      .brand svg {
+        width: 40px;
+        height: 40px;
+        display: block;
+      }
+
+      .brand-name {
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        color: var(--ink);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--ink-muted);
+        font-size: 0.94rem;
+        font-weight: 600;
+        transition: color 160ms ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--ink);
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .lang-switch {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid var(--border);
+      }
+
+      .lang-btn {
+        border: 0;
+        background: transparent;
+        color: var(--ink-muted);
+        font: inherit;
+        font-size: 0.84rem;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: var(--radius-pill);
+        cursor: pointer;
+        transition: background 150ms ease, color 150ms ease;
+      }
+
+      .lang-btn[aria-pressed='true'] {
+        background: var(--ink);
+        color: #ffffff;
+      }
+
+      .gh-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border-radius: var(--radius-pill);
+        background: var(--surface-strong);
+        border: 1px solid var(--border);
+        color: var(--ink);
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: border-color 160ms ease, box-shadow 160ms ease;
+      }
+
+      .gh-btn:hover {
+        border-color: var(--border-warm);
+        box-shadow: 0 6px 18px -6px rgba(234, 88, 12, 0.25);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 56px 0 40px;
+      }
+
+      .hero-head {
+        max-width: 860px;
+        margin: 0 auto 32px;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0 0 18px;
+        font-size: clamp(2.15rem, 4.9vw, 3.85rem);
+        font-weight: 800;
+        line-height: 1.09;
+        letter-spacing: -0.035em;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .hero-lead {
+        margin: 0 auto 24px;
+        max-width: 65ch;
+        font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+        color: var(--ink-muted);
+        text-wrap: balance;
+      }
+
+      .hero-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 13px 24px;
+        border: 0;
+        border-radius: var(--radius-pill);
+        background: var(--sunset-btn);
+        color: #ffffff;
+        font: inherit;
+        font-size: 0.96rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: 0 14px 32px -10px rgba(190, 24, 93, 0.45);
+        transition: opacity 160ms ease, box-shadow 160ms ease;
+      }
+
+      .btn-primary:hover {
+        opacity: 0.95;
+        box-shadow: 0 18px 38px -10px rgba(190, 24, 93, 0.52);
+      }
+
+      .format-tabs {
+        display: inline-flex;
+        padding: 4px;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid var(--border);
+      }
+
+      .format-tab {
+        border: 0;
+        background: transparent;
+        color: var(--ink-muted);
+        font: inherit;
+        font-size: 0.88rem;
+        font-weight: 700;
+        padding: 9px 16px;
+        border-radius: var(--radius-pill);
+        cursor: pointer;
+      }
+
+      .format-tab[aria-pressed='true'] {
+        background: var(--ink);
+        color: #ffffff;
+      }
+
+      /* Video Stage */
+      .video-stage {
+        margin: 0 auto;
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        border: 1.5px solid rgba(255, 255, 255, 0.95);
+        box-shadow: var(--shadow-elevated);
+        padding: 14px;
+        transition: max-width 280ms cubic-bezier(0.16, 1, 0.3, 1);
+        max-width: 1040px;
+      }
+
+      .video-stage.is-vertical {
+        max-width: 410px;
+      }
+
+      .video-shell {
+        position: relative;
+        width: 100%;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #1a1224;
+        aspect-ratio: 16 / 9;
+      }
+
+      .video-stage.is-vertical .video-shell {
+        aspect-ratio: 9 / 16;
+      }
+
+      .video-shell video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .stage-caption {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 14px 10px 4px;
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+      }
+
+      /* Sections */
+      section.block {
+        padding: 72px 0 16px;
+      }
+
+      .section-head {
+        max-width: 720px;
+        margin-bottom: 32px;
+      }
+
+      h2 {
+        margin: 0 0 10px;
+        font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.14;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .section-lead {
+        margin: 0;
+        font-size: 1.04rem;
+        color: var(--ink-muted);
+        max-width: 64ch;
+      }
+
+      /* Interactive Demos */
+      .demo-layout {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 26px;
+        align-items: stretch;
+      }
+
+      .demo-panel {
+        min-width: 0;
+        background: var(--surface);
+        border: 1.5px solid rgba(255, 255, 255, 0.94);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .demo-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .demo-top h3 {
+        margin: 0 0 4px;
+        font-size: 1.32rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .demo-top p {
+        margin: 0;
+        font-size: 0.94rem;
+        color: var(--ink-muted);
+      }
+
+      .price-chip {
+        flex-shrink: 0;
+        padding: 6px 14px;
+        border-radius: var(--radius-pill);
+        background: var(--ink);
+        color: #ffffff;
+        font-size: 0.86rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Animate photo side-by-side */
+      .portrait-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        flex: 1;
+      }
+
+      .portrait-slot {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        aspect-ratio: 2 / 3;
+        background: #1b1426;
+        border: 2px solid rgba(42, 23, 59, 0.08);
+      }
+
+      .portrait-slot.live {
+        border-color: #f97316;
+      }
+
+      .portrait-slot img,
+      .portrait-slot video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .media-tag {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        padding: 5px 12px;
+        border-radius: var(--radius-pill);
+        background: rgba(24, 16, 36, 0.86);
+        color: #ffffff;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .media-tag.warm {
+        background: rgba(154, 52, 18, 0.92);
+      }
+
+      /* Interactive before/after comparison slider */
+      .ba-switcher {
+        display: inline-flex;
+        gap: 6px;
+        padding: 4px;
+        border-radius: var(--radius-pill);
+        background: rgba(42, 23, 59, 0.06);
+        align-self: flex-start;
+      }
+
+      .ba-tab {
+        border: 0;
+        background: transparent;
+        color: var(--ink-muted);
+        font: inherit;
+        font-size: 0.86rem;
+        font-weight: 700;
+        padding: 7px 14px;
+        border-radius: var(--radius-pill);
+        cursor: pointer;
+      }
+
+      .ba-tab[aria-pressed='true'] {
+        background: #ffffff;
+        color: var(--ink);
+        box-shadow: 0 2px 8px rgba(42, 23, 59, 0.10);
+      }
+
+      .compare-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #1b1426;
+        user-select: none;
+        touch-action: pan-y;
+      }
+
+      .compare-wrap img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        pointer-events: none;
+      }
+
+      .compare-before {
+        position: absolute;
+        inset: 0;
+        clip-path: inset(0 50% 0 0);
+      }
+
+      .compare-line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 3px;
+        margin-left: -1.5px;
+        background: #ffffff;
+        box-shadow: 0 0 12px rgba(42, 23, 59, 0.45);
+        pointer-events: none;
+      }
+
+      .compare-handle {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 44px;
+        height: 44px;
+        margin-left: -22px;
+        margin-top: -22px;
+        border-radius: 50%;
+        background: var(--sunset-btn);
+        border: 2.5px solid #ffffff;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 22px rgba(42, 23, 59, 0.35);
+        pointer-events: none;
+      }
+
+      .compare-range {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: ew-resize;
+      }
+
+      .compare-pill-left,
+      .compare-pill-right {
+        position: absolute;
+        top: 12px;
+        padding: 5px 12px;
+        border-radius: var(--radius-pill);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #ffffff;
+        pointer-events: none;
+      }
+
+      .compare-pill-left {
+        left: 12px;
+        background: rgba(24, 16, 36, 0.86);
+      }
+
+      .compare-pill-right {
+        right: 12px;
+        background: rgba(154, 52, 18, 0.92);
+      }
+
+      /* Workflow Ledger Table */
+      .ledger-table-wrap {
+        margin-top: 28px;
+        background: var(--surface);
+        border: 1.5px solid rgba(255, 255, 255, 0.94);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        overflow-x: auto;
+      }
+
+      table.ledger {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.95rem;
+      }
+
+      table.ledger th {
+        padding: 16px 22px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        border-bottom: 1px solid var(--border);
+      }
+
+      table.ledger td {
+        padding: 16px 22px;
+        border-bottom: 1px solid rgba(42, 23, 59, 0.06);
+        vertical-align: middle;
+      }
+
+      table.ledger tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .wf-name {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .wf-price {
+        font-weight: 800;
+        color: var(--accent-deep);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      /* Real App Screenshots */
+      .screens-grid {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        gap: 22px;
+        align-items: start;
+      }
+
+      .screens-stack {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .screen-card {
+        margin: 0;
+        background: var(--surface);
+        border: 1.5px solid rgba(255, 255, 255, 0.95);
+        border-radius: 22px;
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+      }
+
+      .screen-chrome {
+        height: 36px;
+        padding: 0 14px;
+        background: #f4ede5;
+        border-bottom: 1px solid rgba(42, 23, 59, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+      }
+
+      .chrome-dots {
+        display: inline-flex;
+        gap: 6px;
+      }
+
+      .chrome-dots span {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: rgba(42, 23, 59, 0.22);
+      }
+
+      .chrome-url {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.76rem;
+        color: var(--ink);
+      }
+
+      .screen-card img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .screen-card figcaption {
+        padding: 13px 18px;
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+      }
+
+      .mobile-shot-wrap {
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        background: rgba(250, 246, 240, 0.65);
+      }
+
+      .mobile-shot-wrap img {
+        max-width: 248px;
+        border-radius: 20px;
+        border: 1.5px solid rgba(42, 23, 59, 0.14);
+        box-shadow: 0 18px 40px -12px rgba(42, 23, 59, 0.22);
+      }
+
+      /* Architecture & Engineering */
+      .arch-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 28px;
+        align-items: start;
+      }
+
+      .arch-grid > * {
+        min-width: 0;
+      }
+
+      .metrics-band {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+
+      .metric-box {
+        background: var(--surface);
+        border: 1.5px solid rgba(255, 255, 255, 0.94);
+        border-radius: 20px;
+        padding: 20px 22px;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .metric-val {
+        display: block;
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
+
+      .metric-label {
+        display: block;
+        margin-top: 6px;
+        font-size: 0.86rem;
+        color: var(--ink-muted);
+      }
+
+      .stack-list {
+        background: var(--surface);
+        border: 1.5px solid rgba(255, 255, 255, 0.94);
+        border-radius: 22px;
+        padding: 22px 24px;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .stack-list h3 {
+        margin: 0 0 14px;
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .flow-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .flow-step {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 14px;
+        border-radius: 14px;
+        background: rgba(250, 246, 240, 0.88);
+        border: 1px solid rgba(42, 23, 59, 0.08);
+        font-size: 0.9rem;
+      }
+
+      .flow-step strong {
+        color: var(--ink);
+      }
+
+      .flow-step span {
+        color: var(--ink-muted);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+      }
+
+      .eng-list {
+        background: var(--surface);
+        border: 1.5px solid rgba(255, 255, 255, 0.94);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        padding: 10px 28px;
+      }
+
+      .eng-item {
+        padding: 20px 0;
+        border-bottom: 1px solid rgba(42, 23, 59, 0.08);
+      }
+
+      .eng-item:last-child {
+        border-bottom: 0;
+      }
+
+      .eng-item h3 {
+        margin: 0 0 6px;
+        font-size: 1.08rem;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .eng-item p {
+        margin: 0;
+        font-size: 0.94rem;
+        color: var(--ink-muted);
+      }
+
+      /* Proof of authorship */
+      .proof-card {
+        background: #231433;
+        color: #f8f5fb;
+        border-radius: var(--radius-lg);
+        padding: 36px 40px;
+        box-shadow: var(--shadow-elevated);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 32px;
+        align-items: center;
+      }
+
+      .proof-card > * {
+        min-width: 0;
+      }
+
+      .proof-card h2 {
+        color: #ffffff;
+      }
+
+      .proof-card p {
+        color: #d7cce3;
+        margin: 0 0 20px;
+      }
+
+      .proof-hashes {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .hash-row {
+        min-width: 0;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 14px;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .hash-meta {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .hash-label {
+        display: block;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #fdba74;
+        margin-bottom: 3px;
+      }
+
+      .hash-val {
+        display: block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.82rem;
+        color: #ffffff;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .copy-btn {
+        flex-shrink: 0;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 7px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      .copy-btn:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .proof-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .proof-link-light {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        max-width: 100%;
+        padding: 11px 20px;
+        border-radius: var(--radius-pill);
+        background: #ffffff;
+        color: #231433;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-decoration: none;
+        text-align: center;
+      }
+
+      .proof-link-ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        max-width: 100%;
+        padding: 11px 20px;
+        border-radius: var(--radius-pill);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        color: #ffffff;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-decoration: none;
+        text-align: center;
+      }
+
+      /* Footer */
+      footer {
+        padding: 44px 0 56px;
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+      }
+
+      .footer-inner {
+        border-top: 1px solid rgba(42, 23, 59, 0.10);
+        padding-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      @media (max-width: 960px) {
+        .nav-links {
+          display: none;
+        }
+        .demo-layout,
+        .screens-grid,
+        .arch-grid,
+        .proof-card {
+          grid-template-columns: 1fr;
+        }
+        .proof-card {
+          padding: 28px 22px;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .ledger-table-wrap {
+          overflow-x: visible;
+          background: transparent;
+          border: 0;
+          box-shadow: none;
+        }
+        table.ledger,
+        table.ledger tbody {
+          display: block;
+          width: 100%;
+        }
+        table.ledger thead {
+          display: none;
+        }
+        table.ledger tr {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 8px;
+          background: var(--surface);
+          border: 1.5px solid rgba(255, 255, 255, 0.94);
+          border-radius: 20px;
+          box-shadow: var(--shadow-soft);
+          padding: 16px 18px;
+          margin-bottom: 12px;
+        }
+        table.ledger tr:last-child {
+          margin-bottom: 0;
+        }
+        table.ledger td {
+          display: block;
+          padding: 0;
+          border: 0;
+        }
+        table.ledger td:nth-child(2) {
+          font-size: 0.92rem;
+          color: var(--ink-muted);
+        }
+        table.ledger td:nth-child(3) {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 0.78rem;
+          color: var(--ink);
+          opacity: 0.8;
+        }
+        .wf-name {
+          white-space: normal;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .hero {
+          padding-top: 32px;
+        }
+        .demo-panel {
+          padding: 18px;
+        }
+        .ba-switcher {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          width: 100%;
+        }
+        .ba-tab {
+          font-size: 0.8rem;
+          padding: 8px 10px;
+        }
+        .portrait-pair {
+          grid-template-columns: 1fr;
+        }
+        .metrics-band {
+          grid-template-columns: 1fr 1fr;
+        }
+        .flow-step {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 3px;
+        }
+        .hash-row {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 10px;
+        }
+        .copy-btn {
+          align-self: flex-start;
+        }
+        .proof-links {
+          flex-direction: column;
+        }
+        .gh-btn span {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a href="#promo" class="brand" aria-label="TVORI">
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="sp" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0284c7" stop-opacity="0.9" />
+                <stop offset="35%" stop-color="#7c3aed" stop-opacity="0.85" />
+                <stop offset="68%" stop-color="#db2777" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#ea580c" stop-opacity="0.92" />
+              </linearGradient>
+              <radialGradient id="wd" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+                <stop offset="30%" stop-color="#bae6fd" stop-opacity="0.6" />
+                <stop offset="65%" stop-color="#fbcfe8" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.65" />
+              </radialGradient>
+            </defs>
+            <circle cx="22" cy="24" r="17" stroke="url(#sp)" stroke-width="1.2" />
+            <circle cx="22" cy="24" r="12" stroke="url(#sp)" stroke-width="1.25" />
+            <path
+              d="M22 6.5 C22 6.5 12.5 19 12.5 26 A9.5 9.5 0 0 0 31.5 26 C31.5 19 22 6.5 22 6.5 Z"
+              fill="url(#wd)"
+              stroke="url(#sp)"
+              stroke-width="1.1"
+            />
+            <ellipse cx="17.5" cy="21" rx="2.4" ry="4.2" transform="rotate(-26 17.5 21)" fill="#ffffff" opacity="0.9" />
+          </svg>
+          <span class="brand-name">TVORI</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Разделы">
+          <a href="#promo" data-i18n="nav_promo">Проморолик</a>
+          <a href="#demos" data-i18n="nav_demos">Живые демо</a>
+          <a href="#interface" data-i18n="nav_ui">Интерфейс</a>
+          <a href="#architecture" data-i18n="nav_arch">Архитектура</a>
+          <a href="#verification" data-i18n="nav_proof">Авторство</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" id="btn-ru" aria-pressed="true">RU</button>
+            <button type="button" class="lang-btn" id="btn-en" aria-pressed="false">EN</button>
+          </div>
+          <a class="gh-btn" href="https://github.com/Matvey77/TVORI" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero & Playable Promo Video -->
+      <section id="promo" class="hero">
+        <div class="wrap">
+          <div class="hero-head">
+            <h1 data-i18n="hero_title">Оживляйте и&nbsp;преображайте медиа прямо в&nbsp;браузере</h1>
+            <p class="hero-lead" data-i18n="hero_lead">
+              TVORI — веб-сервис готовых AI-сценариев для фото, видео и аудио. Пользователь выбирает задачу, загружает файл и получает результат онлайн — без ручных промптов и установок.
+            </p>
+            <div class="hero-controls">
+              <div class="format-tabs" role="group" aria-label="Формат проморолика">
+                <button type="button" class="format-tab" id="fmt-landscape" aria-pressed="true" data-i18n="fmt_land">
+                  16:9 Десктоп
+                </button>
+                <button type="button" class="format-tab" id="fmt-vertical" aria-pressed="false" data-i18n="fmt_vert">
+                  9:16 Мобильный
+                </button>
+              </div>
+              <a href="#demos" class="btn-primary" data-i18n="hero_cta">Попробовать «Было — Стало» ↓</a>
+            </div>
+          </div>
+
+          <div id="video-stage" class="video-stage">
+            <div class="video-shell">
+              <video
+                id="promo-video"
+                controls
+                playsinline
+                preload="metadata"
+                poster="./assets/video/tvori-promo-1920x1080-poster.jpg"
+                src="./assets/video/tvori-promo-1920x1080.mp4"
+              ></video>
+            </div>
+            <div class="stage-caption">
+              <span data-i18n="video_note">22.5 с · 30 fps · H.264 + оригинальный саундтрек (ACE-Step) · снято на реальных маршрутах TVORI</span>
+              <a id="video-download-link" href="./assets/video/tvori-promo-1920x1080.mp4" download data-i18n="video_dl">Скачать MP4</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Live Demos -->
+      <section id="demos" class="block">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 data-i18n="demos_title">Почувствуйте результат вживую</h2>
+            <p class="section-lead" data-i18n="demos_lead">
+              Потяните ползунок «Было — Стало» на реставрации и 4K-апскейле и посмотрите живой пример оживления портрета.
+            </p>
+          </div>
+
+          <div class="demo-layout">
+            <!-- Left: Animate Photo Live Video -->
+            <article class="demo-panel">
+              <div class="demo-top">
+                <div>
+                  <h3 data-i18n="d_anim_title">🎬 Оживить фото</h3>
+                  <p data-i18n="d_anim_desc">Статичный портрет превращается в 5–15-секундное видео MP4 (768p) с естественной мимикой.</p>
+                </div>
+              </div>
+              <div class="portrait-pair">
+                <div class="portrait-slot">
+                  <img src="./assets/media/animate-photo-before.jpg" alt="Исходный статичный портрет" width="600" height="900" />
+                  <span class="media-tag" data-i18n="tag_before">Было: фото</span>
+                </div>
+                <div class="portrait-slot live">
+                  <video
+                    id="demo-live-portrait"
+                    src="./assets/media/animate-photo-after.mp4"
+                    poster="./assets/media/animate-photo-before.jpg"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                  ></video>
+                  <span class="media-tag warm" data-i18n="tag_live">Стало: живое видео</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Right: Draggable Before/After Comparison -->
+            <article class="demo-panel">
+              <div class="demo-top">
+                <div>
+                  <h3 id="ba-title">✨ Реставрация фото</h3>
+                  <p id="ba-desc">Убирает заломы, трещины и возвращает цвет старым снимкам.</p>
+                </div>
+              </div>
+
+              <div class="ba-switcher" role="group" aria-label="Выбор сравнения">
+                <button type="button" class="ba-tab" id="ba-rest" aria-pressed="true" data-i18n="ba_rest">Реставрация (1952 → цвет)</button>
+                <button type="button" class="ba-tab" id="ba-up" aria-pressed="false" data-i18n="ba_up">Чёткость 4K (360p → HD)</button>
+              </div>
+
+              <div class="compare-wrap" id="compare-wrap">
+                <img id="ba-after-img" src="./assets/media/restoration-restored.jpg" alt="После обработки" />
+                <div id="ba-before-layer" class="compare-before">
+                  <img id="ba-before-img" src="./assets/media/restoration-damaged.jpg" alt="До обработки" />
+                </div>
+                <div id="ba-line" class="compare-line" aria-hidden="true"></div>
+                <div id="ba-handle" class="compare-handle" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 7l-5 5 5 5M16 7l5 5-5 5" />
+                  </svg>
+                </div>
+                <span id="ba-pill-left" class="compare-pill-left">1952 г. · Заломы</span>
+                <span id="ba-pill-right" class="compare-pill-right">Отреставрировано</span>
+                <input
+                  id="ba-range"
+                  class="compare-range"
+                  type="range"
+                  min="4"
+                  max="96"
+                  value="50"
+                  aria-label="Сравнить до и после"
+                />
+              </div>
+            </article>
+          </div>
+
+          <!-- 5 Active Workflows Ledger -->
+          <div class="ledger-table-wrap">
+            <table class="ledger">
+              <thead>
+                <tr>
+                  <th data-i18n="th_wf">Активный сценарий</th>
+                  <th data-i18n="th_what">Возможности</th>
+                  <th data-i18n="th_io">Вход → Выход</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="wf-name">🎬 <span data-i18n="wf1_n">Оживить фото</span></span></td>
+                  <td data-i18n="wf1_d">Естественное движение, моргание и мимика портретов, выбор длительности 5–15 с</td>
+                  <td>JPEG / PNG → MP4 (768p)</td>
+                </tr>
+                <tr>
+                  <td><span class="wf-name">✨ <span data-i18n="wf2_n">Реставрация фото</span></span></td>
+                  <td data-i18n="wf2_d">Удаление трещин, заломов и пыли, восстановление лиц, цвет или Ч/Б, пакетная очередь</td>
+                  <td>JPEG / PNG → PNG</td>
+                </tr>
+                <tr>
+                  <td><span class="wf-name">🔍 <span data-i18n="wf3_n">Улучшить качество фото</span></span></td>
+                  <td data-i18n="wf3_d">Увеличение до 2×/4× (предел 4096 px) и режим улучшения качества без изменения размера для крупных фото</td>
+                  <td>JPEG / PNG → PNG</td>
+                </tr>
+                <tr>
+                  <td><span class="wf-name">🎨 <span data-i18n="wf4_n">Редактирование фото</span></span></td>
+                  <td data-i18n="wf4_d">Замена окружения, смена образа или удаление лишних деталей по описанию обычными словами</td>
+                  <td>JPEG / PNG + текст → PNG</td>
+                </tr>
+                <tr>
+                  <td><span class="wf-name">💬 <span data-i18n="wf5_n">Создание субтитров</span></span></td>
+                  <td data-i18n="wf5_d">Распознавание речи, таймкоды, перевод, спикеры и встраивание караоке-титров для Shorts и Reels</td>
+                  <td>MP4 / MP3 / WAV → SRT / VTT / MP4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Real Browser UI Screenshots -->
+      <section id="interface" class="block">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 data-i18n="ui_title">Настоящие экраны веб-приложения</h2>
+            <p class="section-lead" data-i18n="ui_lead">
+              Скриншоты сняты напрямую с работающего локального сервера TVORI без графических макетов.
+            </p>
+          </div>
+
+          <div class="screens-grid">
+            <div class="screens-stack">
+              <figure class="screen-card">
+                <div class="screen-chrome">
+                  <span class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="chrome-url">tvori/</span>
+                  <span>1440×900</span>
+                </div>
+                <img src="./assets/screenshots/catalog-desktop.png" alt="Главная страница и каталог TVORI" width="1440" height="900" />
+                <figcaption data-i18n="sc_home">Главная страница: закатно-облачная система дизайна, быстрая лесенка сценариев и витрина задач.</figcaption>
+              </figure>
+
+              <figure class="screen-card">
+                <div class="screen-chrome">
+                  <span class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="chrome-url">tvori/animate-photo</span>
+                  <span>1440×900</span>
+                </div>
+                <img src="./assets/screenshots/animate-photo-desktop.png" alt="Страница сценария Оживить фото" width="1440" height="900" />
+                <figcaption data-i18n="sc_anim">Выделенная страница сценария: верхняя панель переключения задач, пример результата и форма загрузки.</figcaption>
+              </figure>
+            </div>
+
+            <div class="screens-stack">
+              <figure class="screen-card">
+                <div class="screen-chrome">
+                  <span class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="chrome-url">tvori/restoration</span>
+                  <span>1440×900</span>
+                </div>
+                <img src="./assets/screenshots/restoration-desktop.png" alt="Страница реставрации фото" width="1440" height="900" />
+                <figcaption data-i18n="sc_rest">Страница реставрации со встроенным разделителем «Было — Стало» и пакетной загрузкой снимков.</figcaption>
+              </figure>
+
+              <figure class="screen-card">
+                <div class="screen-chrome">
+                  <span class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="chrome-url">tvori/ (mobile)</span>
+                  <span>390×844</span>
+                </div>
+                <div class="mobile-shot-wrap">
+                  <img src="./assets/screenshots/catalog-mobile.png" alt="Мобильная версия TVORI" width="390" height="844" />
+                </div>
+                <figcaption data-i18n="sc_mob">Адаптивный мобильный интерфейс без горизонтального переполнения и с удобным управлением одной рукой.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Engineering & Architecture -->
+      <section id="architecture" class="block">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 data-i18n="arch_title">Архитектура и инженерная база</h2>
+            <p class="section-lead" data-i18n="arch_lead">
+              Два независимых процесса (Web/API + Worker) на Node.js, TypeScript, Fastify и SQLite WAL — со строгими финансовыми инвариантами и 617 автотестами.
+            </p>
+          </div>
+
+          <div class="arch-grid">
+            <div>
+              <div class="metrics-band">
+                <div class="metric-box">
+                  <span class="metric-val">617</span>
+                  <span class="metric-label" data-i18n="m_tests">автотестов в 45 наборах (Vitest)</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-val">173</span>
+                  <span class="metric-label" data-i18n="m_ts">модуля TypeScript / MJS</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-val">24</span>
+                  <span class="metric-label" data-i18n="m_sql">последовательные SQL-миграции</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-val">163</span>
+                  <span class="metric-label" data-i18n="m_commits">коммита в приватной истории</span>
+                </div>
+              </div>
+
+              <div class="stack-list">
+                <h3 data-i18n="pipe_title">Сквозной контур обработки</h3>
+                <div class="flow-steps">
+                  <div class="flow-step">
+                    <strong data-i18n="st1">Браузерный клиент</strong>
+                    <span>Nunjucks · TS · esbuild</span>
+                  </div>
+                  <div class="flow-step">
+                    <strong data-i18n="st2">Web / API сервер</strong>
+                    <span>Fastify · OAuth · CSRF</span>
+                  </div>
+                  <div class="flow-step">
+                    <strong data-i18n="st3">БД и финжурнал</strong>
+                    <span>SQLite WAL · Triggers</span>
+                  </div>
+                  <div class="flow-step">
+                    <strong data-i18n="st4">Фоновый Worker</strong>
+                    <span>Lease · Heartbeat · Recovery</span>
+                  </div>
+                  <div class="flow-step">
+                    <strong data-i18n="st5">Медиа и AI-модели</strong>
+                    <span>FFmpeg · Sharp · AI APIs</span>
+                  </div>
+                  <div class="flow-step">
+                    <strong data-i18n="st6">Оплата и поддержка</strong>
+                    <span>YooKassa · Telegram · MAX</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="eng-list">
+              <div class="eng-item">
+                <h3 data-i18n="e1_t">Неизменяемый финансовый журнал и FIFO-балансы</h3>
+                <p data-i18n="e1_d">Запрет изменения и удаления проводок на уровне БД, атомарное резервирование баланса при постановке задачи, автоматический возврат резерва при сбое или отказе модели и детерминированный FIFO-расчёт остатков.</p>
+              </div>
+              <div class="eng-item">
+                <h3 data-i18n="e2_t">Идемпотентные платежи и возвраты (ЮKassa)</h3>
+                <p data-i18n="e2_d">Устойчивые ключи идемпотентности, версионирование принятых условий покупки, повторная серверная проверка webhook-статусов по API шлюза и точный учёт в целых копейках.</p>
+              </div>
+              <div class="eng-item">
+                <h3 data-i18n="e3_t">Отказоустойчивый Worker без двойных списаний</h3>
+                <p data-i18n="e3_d">Долгие AI- и FFmpeg-операции изолированы от HTTP, работают через аренду задач с heartbeat и фиксацию оплачиваемых этапов до сетевого вызова — обрыв освобождает резерв пользователя без повторной отправки.</p>
+              </div>
+              <div class="eng-item">
+                <h3 data-i18n="e4_t">Безопасность, TLS и автоматическая очистка</h3>
+                <p data-i18n="e4_d">OAuth Яндекс ID / VK ID, защищённые HttpOnly-сессии, строгие проверки Origin, CSRF и TLS, разграничение административного доступа, очистка чувствительных параметров в аналитике и автоматическое удаление временных медиа.</p>
+              </div>
+              <div class="eng-item">
+                <h3 data-i18n="e5_t">Омниканальная поддержка (Telegram и МАКС)</h3>
+                <p data-i18n="e5_d">Привязка заказа одноразовым кодом из кабинета без раскрытия чужих данных, защита от повторных компенсаций и ручной контроль спорных обращений.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cryptographic Authorship Proof -->
+      <section id="verification" class="block">
+        <div class="wrap">
+          <div class="proof-card">
+            <div>
+              <h2 data-i18n="pr_title">Подтверждение авторства</h2>
+              <p data-i18n="pr_desc">
+                Исходный код TVORI закрыт как коммерческий проект, но его подлинность можно проверить математически. Опубликованные SHA-отпечатки фиксируют точный HEAD-коммит, дерево файлов и структуру 173+ исходных модулей приватного репозитория. На созвоне или под NDA автор за 5 секунд подтверждает совпадение хешей и запускает 617 тестов вживую.
+              </p>
+              <div class="proof-links">
+                <a class="proof-link-light" href="https://github.com/Matvey77/TVORI/blob/main/VERIFICATION.md" target="_blank" rel="noopener" data-i18n="pr_btn1">
+                  Инструкция проверки (VERIFICATION.md)
+                </a>
+                <a class="proof-link-ghost" href="https://github.com/Matvey77" target="_blank" rel="noopener" data-i18n="pr_btn2">
+                  Связаться через @Matvey77
+                </a>
+              </div>
+            </div>
+
+            <div class="proof-hashes">
+              <div class="hash-row">
+                <div class="hash-meta">
+                  <span class="hash-label">private_git_head_sha</span>
+                  <code class="hash-val" id="h-head">da900db7e3d1bd57ea44eeb7dd7e4271f037cdc3</code>
+                </div>
+                <button type="button" class="copy-btn" data-copy="da900db7e3d1bd57ea44eeb7dd7e4271f037cdc3" data-i18n="copy">Копировать</button>
+              </div>
+              <div class="hash-row">
+                <div class="hash-meta">
+                  <span class="hash-label">private_git_tree_sha</span>
+                  <code class="hash-val" id="h-tree">bf1dce2708fe5bcc70a93d69d55e67211d8a5cdb</code>
+                </div>
+                <button type="button" class="copy-btn" data-copy="bf1dce2708fe5bcc70a93d69d55e67211d8a5cdb" data-i18n="copy">Копировать</button>
+              </div>
+              <div class="hash-row">
+                <div class="hash-meta">
+                  <span class="hash-label">source_structure_sha256</span>
+                  <code class="hash-val" id="h-struct">0203b5d303667ecf5584fc39d97fc119c9c36533da8f402345d13e8e44a9b6ea</code>
+                </div>
+                <button type="button" class="copy-btn" data-copy="0203b5d303667ecf5584fc39d97fc119c9c36533da8f402345d13e8e44a9b6ea" data-i18n="copy">Копировать</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span data-i18n="foot_note">
+          TVORI — локальный прототип, готовящийся к серверному запуску. Показанные портреты, видеопример и сравнения являются демонстрационными материалами.
+        </span>
+        <span>© 2026 <a href="https://github.com/Matvey77" target="_blank" rel="noopener">Matvey77</a> · All Rights Reserved</span>
+      </div>
+    </footer>
+
+    <script>
+      const I18N = {
+        ru: {
+          title: 'TVORI — Веб-сервис AI-сценариев для медиа · Витрина проекта',
+          nav_promo: 'Проморолик',
+          nav_demos: 'Живые демо',
+          nav_ui: 'Интерфейс',
+          nav_arch: 'Архитектура',
+          nav_proof: 'Авторство',
+          hero_title: 'Оживляйте и\u00A0преображайте медиа прямо в\u00A0браузере',
+          hero_lead:
+            'TVORI — веб-сервис готовых AI-сценариев для фото, видео и аудио. Пользователь выбирает задачу, загружает файл и получает результат онлайн — без ручных промптов и установок.',
+          fmt_land: '16:9 Десктоп',
+          fmt_vert: '9:16 Мобильный',
+          hero_cta: 'Попробовать «Было — Стало» ↓',
+          video_note: '22.5 с · 30 fps · H.264 + оригинальный саундтрек (ACE-Step) · снято на реальных маршрутах TVORI',
+          video_dl: 'Скачать MP4',
+          demos_title: 'Почувствуйте результат вживую',
+          demos_lead: 'Потяните ползунок «Было — Стало» на реставрации и 4K-апскейле и посмотрите живой пример оживления портрета.',
+          d_anim_title: '🎬 Оживить фото',
+          d_anim_desc: 'Статичный портрет превращается в 5–15-секундное видео MP4 (768p) с естественной мимикой.',
+          tag_before: 'Было: фото',
+          tag_live: 'Стало: живое видео',
+          ba_rest: 'Реставрация (1952 → цвет)',
+          ba_up: 'Чёткость 4K (360p → HD)',
+          ba_rest_t: '✨ Реставрация фото',
+          ba_rest_d: 'Убирает заломы, трещины и возвращает цвет старым снимкам.',
+          ba_rest_l: '1952 г. · Заломы',
+          ba_rest_r: 'Отреставрировано',
+          ba_up_t: '🔍 Улучшить качество фото',
+          ba_up_d: 'Повышает чёткость текстур и разрешение до 4096 px с выдачей в PNG.',
+          ba_up_l: '360p · Размытие',
+          ba_up_r: '4K Ultra HD',
+          th_wf: 'Активный сценарий',
+          th_what: 'Возможности',
+          th_io: 'Вход → Выход',
+          wf1_n: 'Оживить фото',
+          wf1_d: 'Естественное движение, моргание и мимика портретов, выбор длительности 5–15 с',
+          wf2_n: 'Реставрация фото',
+          wf2_d: 'Удаление трещин, заломов и пыли, восстановление лиц, цвет или Ч/Б, пакетная очередь',
+          wf3_n: 'Улучшить качество фото',
+          wf3_d: 'Увеличение до 2×/4× (предел 4096 px) и режим улучшения качества без изменения размера для крупных фото',
+          wf4_n: 'Редактирование фото',
+          wf4_d: 'Замена окружения, смена образа или удаление лишних деталей по описанию обычными словами',
+          wf5_n: 'Создание субтитров',
+          wf5_d: 'Распознавание речи, таймкоды, перевод, спикеры и встраивание караоке-титров для Shorts и Reels',
+          ui_title: 'Настоящие экраны веб-приложения',
+          ui_lead: 'Скриншоты сняты напрямую с работающего локального сервера TVORI без графических макетов.',
+          sc_home: 'Главная страница: закатно-облачная система дизайна, быстрая лесенка сценариев и витрина задач.',
+          sc_anim: 'Выделенная страница сценария: верхняя панель переключения задач, пример результата и форма загрузки.',
+          sc_rest: 'Страница реставрации со встроенным разделителем «Было — Стало» и пакетной загрузкой снимков.',
+          sc_mob: 'Адаптивный мобильный интерфейс без горизонтального переполнения и с удобным управлением одной рукой.',
+          arch_title: 'Архитектура и инженерная база',
+          arch_lead: 'Два независимых процесса (Web/API + Worker) на Node.js, TypeScript, Fastify и SQLite WAL — со строгими финансовыми инвариантами и 617 автотестами.',
+          m_tests: 'автотестов в 45 наборах (Vitest)',
+          m_ts: 'модуля TypeScript / MJS',
+          m_sql: 'последовательные SQL-миграции',
+          m_commits: 'коммита в приватной истории',
+          pipe_title: 'Сквозной контур обработки',
+          st1: 'Браузерный клиент',
+          st2: 'Web / API сервер',
+          st3: 'БД и финжурнал',
+          st4: 'Фоновый Worker',
+          st5: 'Медиа и AI-модели',
+          st6: 'Оплата и поддержка',
+          e1_t: 'Неизменяемый финансовый журнал и FIFO-балансы',
+          e1_d: 'Запрет изменения и удаления проводок на уровне БД, атомарное резервирование баланса при постановке задачи, автоматический возврат резерва при сбое или отказе модели и детерминированный FIFO-расчёт остатков.',
+          e2_t: 'Идемпотентные платежи и возвраты (ЮKassa)',
+          e2_d: 'Устойчивые ключи идемпотентности, версионирование принятых условий покупки, повторная серверная проверка webhook-статусов по API шлюза и точный учёт в целых копейках.',
+          e3_t: 'Отказоустойчивый Worker без двойных списаний',
+          e3_d: 'Долгие AI- и FFmpeg-операции изолированы от HTTP, работают через аренду задач с heartbeat и фиксацию оплачиваемых этапов до сетевого вызова — обрыв освобождает резерв пользователя без повторной отправки.',
+          e4_t: 'Безопасность, TLS и автоматическая очистка',
+          e4_d: 'OAuth Яндекс ID / VK ID, защищённые HttpOnly-сессии, строгие проверки Origin, CSRF и TLS, разграничение административного доступа, очистка чувствительных параметров в аналитике и автоматическое удаление временных медиа.',
+          e5_t: 'Омниканальная поддержка (Telegram и МАКС)',
+          e5_d: 'Привязка заказа одноразовым кодом из кабинета без раскрытия чужих данных, защита от повторных компенсаций и ручной контроль спорных обращений.',
+          pr_title: 'Подтверждение авторства',
+          pr_desc: 'Исходный код TVORI закрыт как коммерческий проект, но его подлинность можно проверить математически. Опубликованные SHA-отпечатки фиксируют точный HEAD-коммит, дерево файлов и структуру 173+ исходных модулей приватного репозитория. На созвоне или под NDA автор за 5 секунд подтверждает совпадение хешей и запускает 617 тестов вживую.',
+          pr_btn1: 'Инструкция проверки (VERIFICATION.md)',
+          pr_btn2: 'Связаться через @Matvey77',
+          copy: 'Копировать',
+          copied: 'Скопировано',
+          foot_note: 'TVORI — локальный прототип, готовящийся к серверному запуску. Показанные портреты, видеопример и сравнения являются демонстрационными материалами.',
+        },
+        en: {
+          title: 'TVORI — Browser-Based AI Media Studio · Showcase',
+          nav_promo: 'Promo Video',
+          nav_demos: 'Live Demos',
+          nav_ui: 'Interface',
+          nav_arch: 'Architecture',
+          nav_proof: 'Authorship',
+          hero_title: 'Bring photos and media to\u00A0life right in your browser',
+          hero_lead:
+            'TVORI is a web service of ready-made AI workflows for photo, video, and audio. Pick a task, upload your media, and download the result online — no prompt engineering, no installs.',
+          fmt_land: '16:9 Desktop',
+          fmt_vert: '9:16 Mobile',
+          hero_cta: 'Try Before / After Demos ↓',
+          video_note: '22.5 s · 30 fps · H.264 + custom instrumental track (ACE-Step) · built around real TVORI routes',
+          video_dl: 'Download MP4',
+          demos_title: 'Experience the Output Live',
+          demos_lead: 'Drag the interactive Before / After handle across photo restoration and 4K enhancement, or inspect the living portrait clip.',
+          d_anim_title: '🎬 Animate Photo',
+          d_anim_desc: 'Turns a static portrait into a 5–15s MP4 video (768p) with gentle, natural facial motion.',
+          tag_before: 'Before: still photo',
+          tag_live: 'After: living video',
+          ba_rest: 'Restoration (1952 → color)',
+          ba_up: '4K Upscale (360p → HD)',
+          ba_rest_t: '✨ Photo Restoration',
+          ba_rest_d: 'Removes creases, cracks, and scratches while restoring faces and natural color.',
+          ba_rest_l: '1952 · Creases',
+          ba_rest_r: 'Restored',
+          ba_up_t: '🔍 Upscale & Enhance',
+          ba_up_d: 'Sharpens micro-textures up to 4096 px and exports lossless PNG.',
+          ba_up_l: '360p · Blurry',
+          ba_up_r: '4K Ultra HD',
+          th_wf: 'Active Workflow',
+          th_what: 'Capabilities',
+          th_io: 'Input → Output',
+          wf1_n: 'Animate Photo',
+          wf1_d: 'Natural breathing, blinking, and facial motion for portraits; 5–15s duration selector',
+          wf2_n: 'Photo Restoration',
+          wf2_d: 'Crack & dust removal, face recovery, color or B&W output, single or batch queue',
+          wf3_n: 'Upscale & Enhance',
+          wf3_d: '2×/4× upscaling up to 4096 px plus automatic quality-only mode preserving size on large originals',
+          wf4_n: 'Edit Photo by Text',
+          wf4_d: 'Background replacement, outfit styling, or object removal described in plain words',
+          wf5_n: 'Auto Subtitles',
+          wf5_d: 'Speech transcription, timestamps, translation, speaker options, and burned-in karaoke captions',
+          ui_title: 'Real Web Application Screens',
+          ui_lead: 'Captured directly from the running local TVORI server — actual production templates, not static mockups.',
+          sc_home: 'Home & Catalog: warm sunset-cloud design system, sticky workflow ladder, and interactive cards.',
+          sc_anim: 'Dedicated Animate Photo workspace: top workflow bar, live example, and upload form.',
+          sc_rest: 'Photo Restoration page with native Before / After comparison and multi-file batch queue.',
+          sc_mob: 'Responsive mobile browser layout (390 px) with zero horizontal overflow.',
+          arch_title: 'Architecture & Engineering Depth',
+          arch_lead: 'Two decoupled processes (Web/API + Worker) on Node.js, TypeScript, Fastify, and SQLite WAL — backed by strict financial invariants and 617 tests.',
+          m_tests: 'automated tests across 45 suites (Vitest)',
+          m_ts: 'TypeScript / MJS modules',
+          m_sql: 'sequential SQLite migrations',
+          m_commits: 'commits in private Git history',
+          pipe_title: 'End-to-End Pipeline',
+          st1: 'Browser Client',
+          st2: 'Web / API Server',
+          st3: 'DB & Financial Ledger',
+          st4: 'Background Worker',
+          st5: 'Media & AI Models',
+          st6: 'Billing & Support',
+          e1_t: 'Immutable Financial Ledger & FIFO Balances',
+          e1_d: 'Append-only ledger enforced at the database level, atomic balance reservation on job creation, automatic hold release on model failure, and deterministic FIFO balance consumption.',
+          e2_t: 'Idempotent Billing & Refunds (YooKassa)',
+          e2_d: 'Persistent idempotency keys, versioned purchase terms acceptance, server-side webhook re-verification against the gateway API, and exact integer accounting.',
+          e3_t: 'Crash-Safe Worker Preventing Double Charges',
+          e3_d: 'Long AI and FFmpeg runs execute outside HTTP using job leases, heartbeats, and pre-dispatch stage logging so crashes safely release user holds without duplicate provider billing.',
+          e4_t: 'Security Hardening, TLS & Automatic Cleanup',
+          e4_d: 'Yandex ID & VK ID OAuth, HttpOnly sessions, strict Origin, CSRF, and TLS checks, isolated admin permissions, analytics query sanitization, and automatic expiration of temporary media.',
+          e5_t: 'Omnichannel Support (Telegram & MAX)',
+          e5_d: 'One-time order binding codes from the user cabinet, protection against duplicate compensations, and manual owner review for disputed cases.',
+          pr_title: 'Cryptographic Proof of Authorship',
+          pr_desc: 'TVORI source code remains proprietary, yet authorship is mathematically verifiable. Published SHA fingerprints commit to the exact private HEAD commit, Git tree, and 173+ tracked modules. On a live call or under NDA, the author proves hash equality and runs all 617 tests in seconds.',
+          pr_btn1: 'Verification Guide (VERIFICATION.md)',
+          pr_btn2: 'Contact via @Matvey77',
+          copy: 'Copy',
+          copied: 'Copied',
+          foot_note: 'TVORI is a completed local prototype preparing for server deployment. Portraits, video clips, and before/after visuals shown are prototype demonstration assets.',
+        },
+      };
+
+      let currentLang = new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'ru';
+      let currentBa = 'rest';
+
+      function applyLang(lang) {
+        currentLang = lang;
+        const dict = I18N[lang];
+        document.documentElement.lang = lang;
+        document.title = dict.title;
+        document.getElementById('btn-ru').setAttribute('aria-pressed', String(lang === 'ru'));
+        document.getElementById('btn-en').setAttribute('aria-pressed', String(lang === 'en'));
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+        applyBa(currentBa);
+      }
+
+      function applyBa(mode) {
+        currentBa = mode;
+        const dict = I18N[currentLang];
+        document.getElementById('ba-rest').setAttribute('aria-pressed', String(mode === 'rest'));
+        document.getElementById('ba-up').setAttribute('aria-pressed', String(mode === 'up'));
+        if (mode === 'rest') {
+          document.getElementById('ba-title').textContent = dict.ba_rest_t;
+          document.getElementById('ba-desc').textContent = dict.ba_rest_d;
+          document.getElementById('ba-before-img').src = './assets/media/restoration-damaged.jpg';
+          document.getElementById('ba-after-img').src = './assets/media/restoration-restored.jpg';
+          document.getElementById('ba-pill-left').textContent = dict.ba_rest_l;
+          document.getElementById('ba-pill-right').textContent = dict.ba_rest_r;
+        } else {
+          document.getElementById('ba-title').textContent = dict.ba_up_t;
+          document.getElementById('ba-desc').textContent = dict.ba_up_d;
+          document.getElementById('ba-before-img').src = './assets/media/upscale-blurry.jpg';
+          document.getElementById('ba-after-img').src = './assets/media/upscale-crisp.jpg';
+          document.getElementById('ba-pill-left').textContent = dict.ba_up_l;
+          document.getElementById('ba-pill-right').textContent = dict.ba_up_r;
+        }
+      }
+
+      document.getElementById('btn-ru').addEventListener('click', () => applyLang('ru'));
+      document.getElementById('btn-en').addEventListener('click', () => applyLang('en'));
+      document.getElementById('ba-rest').addEventListener('click', () => applyBa('rest'));
+      document.getElementById('ba-up').addEventListener('click', () => applyBa('up'));
+
+      // Promo format switch (16:9 <-> 9:16)
+      const videoStage = document.getElementById('video-stage');
+      const promoVideo = document.getElementById('promo-video');
+      const dlLink = document.getElementById('video-download-link');
+      function setVideoFormat(fmt) {
+        const isVert = fmt === 'vertical';
+        videoStage.classList.toggle('is-vertical', isVert);
+        document.getElementById('fmt-landscape').setAttribute('aria-pressed', String(!isVert));
+        document.getElementById('fmt-vertical').setAttribute('aria-pressed', String(isVert));
+        const src = isVert
+          ? './assets/video/tvori-promo-1080x1920.mp4'
+          : './assets/video/tvori-promo-1920x1080.mp4';
+        const poster = isVert
+          ? './assets/video/tvori-promo-1080x1920-poster.jpg'
+          : './assets/video/tvori-promo-1920x1080-poster.jpg';
+        promoVideo.pause();
+        promoVideo.poster = poster;
+        promoVideo.src = src;
+        promoVideo.load();
+        dlLink.href = src;
+      }
+      document.getElementById('fmt-landscape').addEventListener('click', () => setVideoFormat('landscape'));
+      document.getElementById('fmt-vertical').addEventListener('click', () => setVideoFormat('vertical'));
+
+      // Interactive Before/After slider
+      const baRange = document.getElementById('ba-range');
+      const baBefore = document.getElementById('ba-before-layer');
+      const baLine = document.getElementById('ba-line');
+      const baHandle = document.getElementById('ba-handle');
+      function updateSlider(val) {
+        const pct = Math.max(4, Math.min(96, Number(val)));
+        baBefore.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+        baLine.style.left = `${pct}%`;
+        baHandle.style.left = `${pct}%`;
+      }
+      baRange.addEventListener('input', (e) => updateSlider(e.target.value));
+      updateSlider(50);
+
+      // Copy hash buttons
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const val = btn.getAttribute('data-copy');
+          try {
+            await navigator.clipboard.writeText(val);
+            btn.textContent = I18N[currentLang].copied;
+            setTimeout(() => {
+              btn.textContent = I18N[currentLang].copy;
+            }, 1600);
+          } catch {
+            // fallback: silent
+          }
+        });
+      });
+
+      // Respect reduced motion
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const liveVid = document.getElementById('demo-live-portrait');
+        if (liveVid) liveVid.pause();
+      }
+
+      applyLang(currentLang);
+    </script>
+  </body>
+</html>

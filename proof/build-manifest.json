@@ -1,0 +1,23 @@
+{
+  "project": "TVORI",
+  "author_github": "Matvey77",
+  "snapshot_date_utc": "2026-11-19T12:17:36Z",
+  "private_git_head_sha": "da900db7e3d1bd57ea44eeb7dd7e4271f037cdc3",
+  "private_git_tree_sha": "bf1dce2708fe5bcc70a93d69d55e67211d8a5cdb",
+  "private_commit_count": 163,
+  "tracked_source_files_hashed": 297,
+  "source_structure_sha256": "0203b5d303667ecf5584fc39d97fc119c9c36533da8f402345d13e8e44a9b6ea",
+  "verified_automated_tests": {
+    "suites": 45,
+    "tests": 617,
+    "environment": "isolated local test harness (external AI/payment APIs mocked)"
+  },
+  "module_counts": {
+    "typescript_and_mjs": 173,
+    "nunjucks_templates": 38,
+    "css_stylesheets": 31,
+    "sqlite_migrations": 24,
+    "test_suites": 45
+  },
+  "verification_note": "Compare private_git_head_sha, private_git_tree_sha, and source_structure_sha256 against the private repository during live review or NDA access."
+}
